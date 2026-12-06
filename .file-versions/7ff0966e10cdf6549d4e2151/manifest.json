@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "fileName": "storyboard.html",
+  "currentVersionId": "a09b3894-6c3b-4baf-965e-598c313944aa",
+  "entries": [
+    {
+      "id": "6fbe6637-6861-44f7-a40b-e7dbd8da800a",
+      "fileName": "storyboard.html",
+      "version": 1,
+      "label": "Version 1",
+      "createdAt": 1796542073488,
+      "source": "ai",
+      "prompt": "design me storyboard",
+      "size": 20009,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0001-6fbe6637-6861-44f7-a40b-e7dbd8da800a.html",
+      "promptSource": "message",
+      "contentDigest": "cfa85867a771238b65fb28887d296ac8d538c44de88b66b2085c45c69835165e"
+    },
+    {
+      "id": "a9bb7132-2e28-4f4c-88fe-204d8b06597c",
+      "fileName": "storyboard.html",
+      "version": 2,
+      "label": "Version 2",
+      "createdAt": 1796542484976,
+      "source": "ai",
+      "prompt": "can you design this for me and put in function\n\n<active-workspace-context>\nOpenDesign selected or inferred these workspace contexts for this turn. Treat absolute paths as reference context unless the user explicitly asks to edit them.\n1. file: storyboard.html | path: storyboard.html | absolute: C:\\Users\\rekau\\AppData\\Roaming\\Open Design\\namespaces\\release-stable-win\\data\\projects\\16f12865-fc51-4958-98d7-eb37fc4c06f3/storyboard.html | tab: storyboard.html\n</active-workspace-context>",
+      "size": 33255,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0002-a9bb7132-2e28-4f4c-88fe-204d8b06597c.html",
+      "promptSource": "message",
+      "contentDigest": "a908e384ab6993a3d0123c6e47359900fc08f49004b9bcba5c6b8c962e401774"
+    },
+    {
+      "id": "f5708f99-a1ab-42b4-9049-ecfaaac8eb54",
+      "fileName": "storyboard.html",
+      "version": 3,
+      "label": "Version 3",
+      "createdAt": 1796543983369,
+      "source": "ai",
+      "prompt": "please finish this storyboard.html\n\n<active-workspace-context>\nOpenDesign selected or inferred these workspace contexts for this turn. Treat absolute paths as reference context unless the user explicitly asks to edit them.\n1. design-files: Design Files | absolute: C:\\Users\\rekau\\AppData\\Roaming\\Open Design\\namespaces\\release-stable-win\\data\\projects\\16f12865-fc51-4958-98d7-eb37fc4c06f3 | tab: __design_files__\n</active-workspace-context>",
+      "size": 33218,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0003-f5708f99-a1ab-42b4-9049-ecfaaac8eb54.html",
+      "promptSource": "message",
+      "contentDigest": "0ec5273c1258183c4f623176fb0fdeaacf403c807fc5b21660d427423222d62d"
+    },
+    {
+      "id": "a09b3894-6c3b-4baf-965e-598c313944aa",
+      "fileName": "storyboard.html",
+      "version": 4,
+      "label": "Version 4",
+      "createdAt": 1796544407708,
+      "source": "ai",
+      "prompt": "But How can I add my own scene to the story board and want it to generate it for me\n\n<active-workspace-context>\nOpenDesign selected or inferred these workspace contexts for this turn. Treat absolute paths as reference context unless the user explicitly asks to edit them.\n1. file: storyboard.html | path: storyboard.html | absolute: C:\\Users\\rekau\\AppData\\Roaming\\Open Design\\namespaces\\release-stable-win\\data\\projects\\16f12865-fc51-4958-98d7-eb37fc4c06f3/storyboard.html | tab: storyboard.html\n</active-workspace-context>",
+      "size": 51294,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0004-a09b3894-6c3b-4baf-965e-598c313944aa.html",
+      "contentDigest": "849579148e9908d8ce873191ba79ba168c7d77d70548e7b1794af69a890182c5",
+      "promptSource": "message"
+    }
+  ]
+}

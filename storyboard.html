@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Director: 3D Animated Boy Building Lego</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0a0a0f',
+                        surface: '#13131c',
+                        card: '#1b1b26',
+                        border: '#2a2a3c',
+                        accent: {
+                            DEFAULT: '#f59e0b', // Lego Amber Gold
+                            secondary: '#3b82f6', // Cinematic Blue
+                            tertiary: '#ef4444' // Lego Red
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['SF Pro Display', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0f;
+            color: #f3f4f6;
+        }
+        .glow-accent {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.15);
+        }
+        .glass-panel {
+            background: rgba(19, 19, 28, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(42, 42, 60, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-accent selection:text-black">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-border px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 via-red-500 to-blue-500 flex items-center justify-center font-bold text-black text-lg shadow-lg">
+                CD
+            </div>
+            <div>
+                <h1 class="text-lg font-bold tracking-tight text-white">Cinema Director</h1>
+                <p class="text-xs text-zinc-400 font-mono">Interactive Storyboard & Video Generator Suite</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4 text-xs font-mono">
+            <button onclick="openPlayerModal()" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-bold flex items-center space-x-2 transition shadow-lg shadow-amber-500/20 cursor-pointer">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span>Launch Interactive Player</span>
+            </button>
+            <span class="px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 hidden sm:inline-block">Aspect: 16:9</span>
+            <span class="px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30 hidden sm:inline-block">Seedance-2.0</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-10 space-y-12">
+        <!-- Overview Hero -->
+        <section class="glass-panel rounded-2xl p-8 glow-accent relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mt-12 -mr-12 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-1/3 -mb-12 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 space-y-4 max-w-3xl">
+                <div class="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-500/10 px-3 py-1 rounded-md border border-amber-500/20">
+                    <span>Master Storyboard & Visual Script</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                    Crafting Miniature Worlds with Time-Lapse Wonder
+                </h2>
+                <p class="text-zinc-300 text-base leading-relaxed">
+                    A multi-shot 3D animated cinematic sequence following a focused young builder in a cozy, sunlit bedroom as he meticulously constructs an intricate architectural Lego set. Featuring dynamic camera movements, tactile macro details, and magical time-lapse effects.
+                </p>
+            </div>
+        </section>
+
+        <!-- Storyboard Shots Grid -->
+        <section class="space-y-6">
+            <div class="flex items-center justify-between border-b border-border pb-4">
+                <h3 class="text-xl font-bold tracking-tight text-white flex items-center space-x-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                    <span>Sequence & Shot Breakdown (<span id="shotCount">6</span> Shots)</span>
+                </h3>
+                <div class="flex items-center space-x-3">
+                    <span class="text-xs font-mono text-zinc-400">Estimated Duration: <span id="totalDuration">30</span>s Total</span>
+                    <button onclick="openAddSceneModal()" class="px-4 py-2 rounded-lg bg-accent hover:bg-amber-400 text-black font-bold flex items-center space-x-2 transition shadow-lg shadow-accent/20 cursor-pointer">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                        <span>Add New Scene</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Shot 1 -->
+                <div class="glass-panel rounded-xl overflow-hidden flex flex-col justify-between group hover:border-accent/50 transition-all duration-300">
+                    <div class="bg-card h-48 relative overflow-hidden flex items-center justify-center border-b border-border">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-amber-500/20 to-transparent opacity-60"></div>
+                        <div class="text-center p-4 z-10">
+                            <span class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Shot 01 • 00:00 - 00:05</span>
+                            <h4 class="text-lg font-bold text-white mt-1">The Grand Introduction</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Establishing Wide Shot</p>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/70 px-2 py-1 rounded text-[10px] font-mono text-zinc-300">16:9 • 4K</div>
+                    </div>
+                    <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-mono uppercase tracking-wider text-zinc-400">Visual Action</h5>
+                            <p class="text-sm text-zinc-200">
+                                Warm afternoon sunlight streams through a cozy bedroom window, illuminating a large wooden desk covered in colorful scattered Lego bricks. A 10-year-old boy with expressive eyes and tousled brown hair leans intently over a half-built castle structure.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-border/60 grid grid-cols-2 gap-2 text-xs font-mono text-zinc-400">
+                            <div><strong class="text-white">Camera:</strong> Slow Dolly Forward</div>
+                            <div><strong class="text-white">Lighting:</strong> Golden Hour Soft</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shot 2 -->
+                <div class="glass-panel rounded-xl overflow-hidden flex flex-col justify-between group hover:border-accent/50 transition-all duration-300">
+                    <div class="bg-card h-48 relative overflow-hidden flex items-center justify-center border-b border-border">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-blue-500/20 to-transparent opacity-60"></div>
+                        <div class="text-center p-4 z-10">
+                            <span class="text-xs font-mono text-blue-400 font-bold uppercase tracking-wider">Shot 02 • 00:05 - 00:10</span>
+                            <h4 class="text-lg font-bold text-white mt-1">Precision Assembly</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Macro Close-Up</p>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/70 px-2 py-1 rounded text-[10px] font-mono text-zinc-300">16:9 • 4K</div>
+                    </div>
+                    <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-mono uppercase tracking-wider text-zinc-400">Visual Action</h5>
+                            <p class="text-sm text-zinc-200">
+                                Extreme close-up on small, vibrant translucent blue and yellow bricks. Small fingers expertly snap a precision piece into place with a satisfying tactile *click*, dust motes dancing in the sunray beam.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-border/60 grid grid-cols-2 gap-2 text-xs font-mono text-zinc-400">
+                            <div><strong class="text-white">Camera:</strong> Macro Orbital</div>
+                            <div><strong class="text-white">Lighting:</strong> Rim Light Shimmer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shot 3 -->
+                <div class="glass-panel rounded-xl overflow-hidden flex flex-col justify-between group hover:border-accent/50 transition-all duration-300">
+                    <div class="bg-card h-48 relative overflow-hidden flex items-center justify-center border-b border-border">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-purple-500/20 to-transparent opacity-60"></div>
+                        <div class="text-center p-4 z-10">
+                            <span class="text-xs font-mono text-purple-400 font-bold uppercase tracking-wider">Shot 03 • 00:10 - 00:18</span>
+                            <h4 class="text-lg font-bold text-white mt-1">Magical Time-Lapse</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Accelerated Build Sequence</p>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/70 px-2 py-1 rounded text-[10px] font-mono text-zinc-300">16:9 • 4K</div>
+                    </div>
+                    <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-mono uppercase tracking-wider text-zinc-400">Visual Action</h5>
+                            <p class="text-sm text-zinc-200">
+                                Seamless time-lapse transition: shadows outside the window race across the floor from afternoon to dusk. Bricks fly effortlessly from piles into place, assembling towers and ramparts like self-building magic while the boy's expression shifts from concentration to awe.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-border/60 grid grid-cols-2 gap-2 text-xs font-mono text-zinc-400">
+                            <div><strong class="text-white">Camera:</strong> Static Locked-Off</div>
+                            <div><strong class="text-white">Lighting:</strong> Day-to-Dusk Shift</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shot 4 -->
+                <div class="glass-panel rounded-xl overflow-hidden flex flex-col justify-between group hover:border-accent/50 transition-all duration-300">
+                    <div class="bg-card h-48 relative overflow-hidden flex items-center justify-center border-b border-border">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-red-500/20 to-transparent opacity-60"></div>
+                        <div class="text-center p-4 z-10">
+                            <span class="text-xs font-mono text-red-400 font-bold uppercase tracking-wider">Shot 04 • 00:18 - 00:23</span>
+                            <h4 class="text-lg font-bold text-white mt-1">The Creative Search</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Overhead Medium Shot</p>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/70 px-2 py-1 rounded text-[10px] font-mono text-zinc-300">16:9 • 4K</div>
+                    </div>
+                    <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-mono uppercase tracking-wider text-zinc-400">Visual Action</h5>
+                            <p class="text-sm text-zinc-200">
+                                Top-down overhead view of the desk. The boy's hands rummage through a large plastic storage bin filled with a colorful rainbow mix of bricks, sorting rapidly for a elusive red roof tile.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-border/60 grid grid-cols-2 gap-2 text-xs font-mono text-zinc-400">
+                            <div><strong class="text-white">Camera:</strong> Top-Down Plan View</div>
+                            <div><strong class="text-white">Lighting:</strong> Warm Desk Lamp Accent</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shot 5 -->
+                <div class="glass-panel rounded-xl overflow-hidden flex flex-col justify-between group hover:border-accent/50 transition-all duration-300">
+                    <div class="bg-card h-48 relative overflow-hidden flex items-center justify-center border-b border-border">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-emerald-500/20 to-transparent opacity-60"></div>
+                        <div class="text-center p-4 z-10">
+                            <span class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">Shot 05 • 00:23 - 00:27</span>
+                            <h4 class="text-lg font-bold text-white mt-1">The Final Touch</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Low Angle Hero Shot</p>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/70 px-2 py-1 rounded text-[10px] font-mono text-zinc-300">16:9 • 4K</div>
+                    </div>
+                    <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-mono uppercase tracking-wider text-zinc-400">Visual Action</h5>
+                            <p class="text-sm text-zinc-200">
+                                Low angle looking up past the completed magnificent castle structure. The boy carefully places the final flag piece on the highest spire, smiling proudly as miniature internal warm LEDs glow through windows.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-border/60 grid grid-cols-2 gap-2 text-xs font-mono text-zinc-400">
+                            <div><strong class="text-white">Camera:</strong> Low Angle Crane Up</div>
+                            <div><strong class="text-white">Lighting:</strong> Magical Warm Glow</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shot 6 -->
+                <div class="glass-panel rounded-xl overflow-hidden flex flex-col justify-between group hover:border-accent/50 transition-all duration-300">
+                    <div class="bg-card h-48 relative overflow-hidden flex items-center justify-center border-b border-border">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-amber-500/20 to-transparent opacity-60"></div>
+                        <div class="text-center p-4 z-10">
+                            <span class="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">Shot 06 • 00:27 - 00:30</span>
+                            <h4 class="text-lg font-bold text-white mt-1">Wide Horizon Pull-Back</h4>
+                            <p class="text-xs text-zinc-400 mt-1">Final Cinematic Reveal</p>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/70 px-2 py-1 rounded text-[10px] font-mono text-zinc-300">16:9 • 4K</div>
+                    </div>
+                    <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-mono uppercase tracking-wider text-zinc-400">Visual Action</h5>
+                            <p class="text-sm text-zinc-200">
+                                Camera slowly pulls back through the bedroom window into the quiet twilight neighborhood, framing the glowing bedroom window as a beacon of creative imagination. Fade to black.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-border/60 grid grid-cols-2 gap-2 text-xs font-mono text-zinc-400">
+                            <div><strong class="text-white">Camera:</strong> Slow Pull-Back & Out</div>
+                            <div><strong class="text-white">Lighting:</strong> Twilight & Warm Interior</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical & Audio Guidelines -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass-panel rounded-2xl p-6 space-y-4">
+                <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                    <span>Prompt Engineering Specs (Seedance-2.0)</span>
+                </h3>
+                <ul class="space-y-3 text-sm text-zinc-300">
+                    <li class="flex items-start space-x-2">
+                        <span class="text-amber-400 font-bold">•</span>
+                        <span><strong>Style:</strong> Pixar/DreamWorks grade 3D animation, rich tactile textures (abs plastic sheen, wood grain, fabric).</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-amber-400 font-bold">•</span>
+                        <span><strong>Color Palette:</strong> Warm amber highlights, rich shadow contrasts, vibrant primary toy colors (red, blue, yellow).</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-amber-400 font-bold">•</span>
+                        <span><strong>Motion Physics:</strong> Realistic weight and snap mechanics, smooth time-lapse interpolation without jitter.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 space-y-4">
+                <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    <span>Sound Design & Audio Track</span>
+                </h3>
+                <ul class="space-y-3 text-sm text-zinc-300">
+                    <li class="flex items-start space-x-2">
+                        <span class="text-blue-400 font-bold">•</span>
+                        <span><strong>Foley:</strong> Crisp tactile plastic clicks, gentle sorting rustles, ambient bedroom sounds (distant birds, soft fan hum).</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <span class="text-blue-400 font-bold">•</span>
+                        <span><strong>Music:</strong> Uplifting, whimsical orchestral score featuring acoustic guitar, music box chimes, and sweeping strings during the time-lapse.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-border mt-16 py-8 text-center text-xs font-mono text-zinc-500">
+        Generated for Seedance-2.0 Prompt Pipeline • Source: Alex Zhang (CC-BY-4.0)
+    </footer>
+
+    <!-- Interactive Player Modal -->
+    <div id="playerModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+        <div class="bg-card rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-border">
+            <div class="p-4 border-b border-border flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white">Interactive Shot Player</h2>
+                <button onclick="closePlayerModal()" class="w-8 h-8 rounded-full bg-border hover:bg-accent/20 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6">
+                <div id="shotPlayer" class="space-y-6">
+                    <!-- Shot content will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shot Details Modal -->
+    <div id="detailModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+        <div class="bg-card rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-border">
+            <div class="p-4 border-b border-border flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white" id="detailTitle">Shot Details</h2>
+                <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-border hover:bg-accent/20 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6" id="detailContent">
+                <!-- Details content will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Scene Modal -->
+    <div id="addSceneModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+        <div class="bg-card rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-border">
+            <div class="p-4 border-b border-border flex items-center justify-between">
+                <h2 class="text-lg font-bold text-white">Add New Scene</h2>
+                <button onclick="closeAddSceneModal()" class="w-8 h-8 rounded-full bg-border hover:bg-accent/20 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <form id="addSceneForm" class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-zinc-300">Scene Title</label>
+                        <input type="text" id="sceneTitle" required placeholder="e.g., The Secret Passage Discovery"
+                            class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-zinc-300">Time Range (e.g., 00:30 - 00:35)</label>
+                        <input type="text" id="sceneTimeRange" required placeholder="00:30 - 00:35"
+                            class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-zinc-300">Visual Description</label>
+                        <textarea id="sceneDescription" required rows="4" placeholder="Describe what happens in this scene..."
+                            class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent resize-none"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-zinc-300">Camera Angle</label>
+                            <select id="sceneCamera" required
+                                class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                                <option value="">Select camera angle</option>
+                                <option value="Wide Establishing Shot">Wide Establishing Shot</option>
+                                <option value="Medium Shot">Medium Shot</option>
+                                <option value="Close-Up">Close-Up</option>
+                                <option value="Extreme Close-Up / Macro">Extreme Close-Up / Macro</option>
+                                <option value="Overhead / Top-Down">Overhead / Top-Down</option>
+                                <option value="Low Angle / Worm's Eye">Low Angle / Worm's Eye</option>
+                                <option value="Dolly / Tracking Shot">Dolly / Tracking Shot</option>
+                                <option value="Crane / Jib Shot">Crane / Jib Shot</option>
+                                <option value="Time-Lapse Locked-Off">Time-Lapse Locked-Off</option>
+                                <option value="Orbital / 360°">Orbital / 360°</option>
+                                <option value="Pull-Back / Reveal">Pull-Back / Reveal</option>
+                                <option value="Custom">Custom...</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-zinc-300">Lighting Style</label>
+                            <select id="sceneLighting" required
+                                class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                                <option value="">Select lighting</option>
+                                <option value="Golden Hour / Magic Hour">Golden Hour / Magic Hour</option>
+                                <option value="Soft Diffused / Overcast">Soft Diffused / Overcast</option>
+                                <option value="Hard Directional / Chiaroscuro">Hard Directional / Chiaroscuro</option>
+                                <option value="Rim / Backlighting">Rim / Backlighting</option>
+                                <option value="Practical / Motivated Light">Practical / Motivated Light</option>
+                                <option value="Neon / Colored Accent">Neon / Colored Accent</option>
+                                <option value="Candle / Warm Glow">Candle / Warm Glow</option>
+                                <option value="Blue Hour / Twilight">Blue Hour / Twilight</option>
+                                <option value="High Key / Bright">High Key / Bright</option>
+                                <option value="Low Key / Moody">Low Key / Moody</option>
+                                <option value="Day-to-Night Transition">Day-to-Night Transition</option>
+                                <option value="Magical / Volumetric">Magical / Volumetric</option>
+                                <option value="Custom">Custom...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-zinc-300">Key Visual Focus</label>
+                        <input type="text" id="sceneKeyVisual" placeholder="What should be the main visual focus?"
+                            class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-zinc-300">Style / Mood Keywords (comma-separated)</label>
+                        <input type="text" id="sceneStyle" placeholder="Pixar style, cinematic, whimsical, detailed textures"
+                            class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-zinc-300">Aspect Ratio</label>
+                        <select id="sceneAspect" class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                            <option value="--ar 16:9" selected>16:9 (Cinematic Widescreen)</option>
+                            <option value="--ar 4:3">4:3 (Standard)</option>
+                            <option value="--ar 1:1">1:1 (Square)</option>
+                            <option value="--ar 9:16">9:16 (Vertical/Reels)</option>
+                            <option value="--ar 21:9">21:9 (Ultrawide Cinema)</option>
+                        </select>
+                    </div>
+                    <div class="pt-4 border-t border-border/60 flex space-x-3 justify-end">
+                        <button type="button" onclick="closeAddSceneModal()" class="px-6 py-2 rounded-lg bg-border hover:bg-zinc-700 text-white font-medium transition">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-6 py-2 rounded-lg bg-accent hover:bg-amber-400 text-black font-bold transition shadow-lg shadow-accent/20">
+                            <svg class="w-4 h-4 fill-current inline mr-2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                            Generate & Add Scene
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Shot data structure
+        const shotData = [
+            {
+                id: "shot-1",
+                title: "The Grand Introduction",
+                timeRange: "00:00 - 00:05",
+                description: "Establishing wide shot of sunlit bedroom, boy leaning over scattered Lego pieces. Sunlight streams through window, creating soft shadows and warm highlights on colorful bricks.",
+                camera: "Wide Establishing Shot",
+                lighting: "Golden morning sunlight, soft fill light",
+                keyVisual: "Boy in focus, castle silhouette in background",
+                prompt: "3D animation of young boy carefully sorting Lego pieces in a sunlit bedroom, morning golden hour lighting streaming through window, wide establishing shot, Pixar style, detailed textures, vibrant toy colors, cinematic composition --ar 16:9"
+            },
+            {
+                id: "shot-2",
+                title: "Precision Assembly",
+                timeRange: "00:05 - 00:10",
+                description: "Tactile macro close-up snapping translucent colorful bricks into place. Plastic sheen catches light, finger details visible.",
+                camera: "Macro Close-Up",
+                lighting: "Soft directional light with rim lighting",
+                keyVisual: "Hands and bricks in sharp focus",
+                prompt: "Macro close-up 3D animation of hands carefully snapping together translucent Lego bricks, detailed plastic texture, soft rim lighting, tactile focus, Pixar style, vibrant primary colors --ar 16:9"
+            },
+            {
+                id: "shot-3",
+                title: "Magical Time-Lapse",
+                timeRange: "00:10 - 00:18",
+                description: "Accelerated build sequence where daylight transitions toward dusk while castle walls assemble seamlessly. Magical glow effects.",
+                camera: "Time-Lapse Over Shoulder",
+                lighting: "Transition from morning to evening light",
+                keyVisual: "Progressing build with light streaks",
+                prompt: "Cinematic time-lapse 3D animation of Lego castle building from above shoulder perspective, morning to evening light transition, magical glow effects, smooth interpolation, Pixar style, architectural detail --ar 16:9 --v 2"
+            },
+            {
+                id: "shot-4",
+                title: "The Creative Search",
+                timeRange: "00:18 - 00:23",
+                description: "Overhead plan view sorting through colorful storage bins for specific pieces. Organized chaos of creativity.",
+                camera: "Overhead Plan View",
+                lighting: "Even diffused light",
+                keyVisual: "Colorful Lego bins and organized workspace",
+                prompt: "Overhead 3D animation view of Lego workspace, colorful storage bins being sorted through, organized creative chaos, bright even lighting, Pixar style, top-down perspective, vibrant toy palette --ar 16:9"
+            },
+            {
+                id: "shot-5",
+                title: "The Final Touch",
+                timeRange: "00:23 - 00:27",
+                description: "Low-angle hero shot placing the final flag atop the highest castle spire. Miniature warm LEDs glow through windows.",
+                camera: "Low Angle Crane Up",
+                lighting: "Magical warm glow from LEDs",
+                keyVisual: "Boy placing final flag with castle illuminated",
+                prompt: "Low angle 3D animation of boy placing final Lego flag on spire, warm LED glow through windows, magical lighting, hero shot, Pixar style, cinematic lighting, detailed castle architecture --ar 16:9"
+            },
+            {
+                id: "shot-6",
+                title: "Wide Horizon Pull-Back",
+                timeRange: "00:27 - 00:30",
+                description: "Camera slowly pulls back through bedroom window into quiet twilight neighborhood. Glowing window as beacon of imagination. Fade to black.",
+                camera: "Slow Pull-Back & Out",
+                lighting: "Twilight & warm interior",
+                keyVisual: "Bedroom window as glowing beacon at twilight",
+                prompt: "Cinematic pull-back 3D animation from interior to twilight neighborhood, bedroom window glowing as beacon, fade to black, peaceful ending, Pixar style, beautiful twilight atmosphere --ar 16:9"
+            }
+        ];
+
+        // Modal functions
+        function openPlayerModal() {
+            const modal = document.getElementById('playerModal');
+            const player = document.getElementById('shotPlayer');
+            player.innerHTML = generateShotPlayer();
+            modal.classList.remove('hidden');
+            modal.classList.add('items-center');
+        }
+
+        function closePlayerModal() {
+            document.getElementById('playerModal').classList.add('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        function openDetailModal(shotId) {
+            const shot = shotData.find(s => s.id === shotId);
+            if (!shot) return;
+            
+            document.getElementById('detailTitle').textContent = shot.title + " Details";
+            document.getElementById('detailContent').innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-sm font-mono uppercase text-zinc-400 mb-2">Time Range</h3>
+                        <p class="text-base text-white">${shot.timeRange}</p>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-mono uppercase text-zinc-400 mb-2">Visual Description</h3>
+                        <p class="text-sm text-zinc-300 leading-relaxed">${shot.description}</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <h3 class="text-xs font-mono uppercase text-zinc-400 mb-1">Camera</h3>
+                            <p class="text-sm text-zinc-200">${shot.camera}</p>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-mono uppercase text-zinc-400 mb-1">Lighting</h3>
+                            <p class="text-sm text-zinc-200">${shot.lighting}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-mono uppercase text-zinc-400 mb-2">Full Prompt (copy-ready)</h3>
+                        <div class="bg-black/50 rounded-lg p-3">
+                            <code class="text-xs text-amber-400 break-all cursor-pointer" onclick="copyPrompt('${shot.id}')">
+                                ${shot.prompt}
+                            </code>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function generateShotPlayer() {
+            return `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-white">Select a Shot to Preview</h3>
+                        <span class="text-xs text-zinc-400 font-mono">${shotData.length} Shots Total</span>
+                    </div>
+                    <div class="grid gap-3">
+                        ${shotData.map((shot, index) => `
+                            <div class="glass-panel rounded-xl p-4 flex items-center justify-between hover:bg-card/80 transition-all cursor-pointer" 
+                                 onclick="openDetailModal('${shot.id}')">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center font-mono text-amber-400">
+                                        ${index + 1}
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-white">${shot.title}</p>
+                                        <p class="text-xs text-zinc-400 font-mono">${shot.timeRange}</p>
+                                    </div>
+                                </div>
+                                <svg class="w-5 h-5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 18l6-6-6-6"/>
+                                </svg>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="pt-4 border-t border-border/60">
+                        <button onclick="copyAllPrompts()" class="w-full py-2 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/30 font-mono text-xs hover:bg-amber-500/20 transition">
+                            Copy All Prompts to Clipboard
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function copyPrompt(shotId) {
+            const shot = shotData.find(s => s.id === shotId);
+            if (!shot) return;
+            
+            navigator.clipboard.writeText(shot.prompt).then(() => {
+                // Show confirmation toast
+                const toast = document.createElement('div');
+                toast.className = 'fixed top-20 right-4 glass-panel rounded-lg px-4 py-2 text-sm text-amber-400 font-mono border border-amber-500/30 animate-pulse';
+                toast.textContent = 'Prompt copied to clipboard!';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2000);
+            });
+        }
+
+        function copyAllPrompts() {
+            const allPrompts = shotData.map(s => s.prompt).join('\n\n');
+            navigator.clipboard.writeText(allPrompts).then(() => {
+                const toast = document.createElement('div');
+                toast.className = 'fixed top-20 right-4 glass-panel rounded-lg px-4 py-2 text-sm text-amber-400 font-mono border border-amber-500/30 animate-pulse';
+                toast.textContent = 'All prompts copied to clipboard!';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2000);
+            });
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePlayerModal();
+                closeDetailModal();
+                closeAddSceneModal();
+            }
+        });
+
+        // Add Scene Modal Functions
+        function openAddSceneModal() {
+            document.getElementById('addSceneModal').classList.remove('hidden');
+            document.getElementById('addSceneModal').classList.add('items-center');
+            document.getElementById('sceneTitle').focus();
+        }
+
+        function closeAddSceneModal() {
+            document.getElementById('addSceneModal').classList.add('hidden');
+            document.getElementById('addSceneForm').reset();
+        }
+
+        // Generate Seedance-2.0 prompt from scene details
+        function generateSeedancePrompt(formData) {
+            const { title, description, camera, lighting, keyVisual, style, aspect } = formData;
+            
+            // Build the prompt components
+            const parts = [];
+            
+            // Base style
+            parts.push("3D animation");
+            
+            // Scene description
+            parts.push(description);
+            
+            // Camera
+            if (camera && camera !== "Custom") {
+                parts.push(camera.toLowerCase());
+            }
+            
+            // Lighting
+            if (lighting && lighting !== "Custom") {
+                parts.push(lighting.toLowerCase());
+            }
+            
+            // Key visual
+            if (keyVisual) {
+                parts.push(keyVisual);
+            }
+            
+            // Style keywords
+            if (style) {
+                parts.push(style);
+            } else {
+                parts.push("Pixar style, detailed textures, vibrant toy colors, cinematic composition");
+            }
+            
+            // Aspect ratio
+            if (aspect) {
+                parts.push(aspect);
+            }
+            
+            return parts.join(", ");
+        }
+
+        // Parse duration from time range (e.g., "00:30 - 00:35" -> 5 seconds)
+        function parseDuration(timeRange) {
+            const match = timeRange.match(/(\d{2}):(\d{2})\s*-\s*(\d{2}):(\d{2})/);
+            if (!match) return 5; // default 5 seconds
+            const startMin = parseInt(match[1]);
+            const startSec = parseInt(match[2]);
+            const endMin = parseInt(match[3]);
+            const endSec = parseInt(match[4]);
+            const startTotal = startMin * 60 + startSec;
+            const endTotal = endMin * 60 + endSec;
+            return endTotal - startTotal;
+        }
+
+        // Format seconds to MM:SS
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const secs = (seconds % 60).toString().padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        // Calculate total duration from all shots
+        function calculateTotalDuration() {
+            let total = 0;
+            shotData.forEach(shot => {
+                total += parseDuration(shot.timeRange);
+            });
+            return total;
+        }
+
+        // Create shot card HTML for the grid
+        function createShotCard(shot, index) {
+            // Color mapping for different shot types
+            const colorClasses = [
+                'from-amber-500/20', 'from-blue-500/20', 'from-purple-500/20',
+                'from-red-500/20', 'from-emerald-500/20', 'from-amber-500/20'
+            ];
+            const textColorClasses = [
+                'text-amber-400', 'text-blue-400', 'text-purple-400',
+                'text-red-400', 'text-emerald-400', 'text-amber-400'
+            ];
+            
+            const colorIndex = index % colorClasses.length;
+            
+            const shotNumber = (index + 1).toString().padStart(2, '0');
+            
+            return `
+                <div class="glass-panel rounded-xl overflow-hidden flex flex-col justify-between group hover:border-accent/50 transition-all duration-300" data-shot-id="${shot.id}">
+                    <div class="bg-card h-48 relative overflow-hidden flex items-center justify-center border-b border-border">
+                        <div class="absolute inset-0 bg-gradient-to-tr ${colorClasses[colorIndex]} to-transparent opacity-60"></div>
+                        <div class="text-center p-4 z-10">
+                            <span class="text-xs font-mono ${textColorClasses[colorIndex]} font-bold uppercase tracking-wider">Shot ${shotNumber} &bull; ${shot.timeRange}</span>
+                            <h4 class="text-lg font-bold text-white mt-1">${shot.title}</h4>
+                            <p class="text-xs text-zinc-400 mt-1">${shot.cameraType || 'Custom Shot'}</p>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/70 px-2 py-1 rounded text-[10px] font-mono text-zinc-300">16:9 &bull; 4K</div>
+                    </div>
+                    <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <h5 class="text-xs font-mono uppercase tracking-wider text-zinc-400">Visual Action</h5>
+                            <p class="text-sm text-zinc-200">${shot.description}</p>
+                        </div>
+                        <div class="pt-3 border-t border-border/60 grid grid-cols-2 gap-2 text-xs font-mono text-zinc-400">
+                            <div><strong class="text-white">Camera:</strong> ${shot.camera}</div>
+                            <div><strong class="text-white">Lighting:</strong> ${shot.lighting}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Add new scene to grid and data
+        function addSceneToGrid(shot) {
+            const grid = document.querySelector('.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3');
+            const newIndex = shotData.length - 1; // Already added to array
+            const cardHTML = createShotCard(shot, newIndex);
+            
+            // Create a temporary div to parse the HTML
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = cardHTML.trim();
+            const newCard = tempDiv.firstElementChild;
+            
+            grid.appendChild(newCard);
+        }
+
+        // Update shot count and total duration displays
+        function updateCounters() {
+            document.getElementById('shotCount').textContent = shotData.length;
+            document.getElementById('totalDuration').textContent = calculateTotalDuration();
+        }
+
+        // Handle form submission
+        document.getElementById('addSceneForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                title: document.getElementById('sceneTitle').value.trim(),
+                timeRange: document.getElementById('sceneTimeRange').value.trim(),
+                description: document.getElementById('sceneDescription').value.trim(),
+                camera: document.getElementById('sceneCamera').value,
+                lighting: document.getElementById('sceneLighting').value,
+                keyVisual: document.getElementById('sceneKeyVisual').value.trim(),
+                style: document.getElementById('sceneStyle').value.trim(),
+                aspect: document.getElementById('sceneAspect').value
+            };
+            
+            // Generate prompt
+            const prompt = generateSeedancePrompt(formData);
+            
+            // Create new shot object
+            const newShot = {
+                id: `shot-${shotData.length + 1}`,
+                title: formData.title,
+                timeRange: formData.timeRange,
+                description: formData.description,
+                camera: formData.camera,
+                cameraType: formData.camera, // For display
+                lighting: formData.lighting,
+                keyVisual: formData.keyVisual,
+                prompt: prompt
+            };
+            
+            // Add to shotData array
+            shotData.push(newShot);
+            
+            // Add to grid
+            addSceneToGrid(newShot);
+            
+            // Update counters
+            updateCounters();
+            
+            // Close modal and reset form
+            closeAddSceneModal();
+            
+            // Show success toast
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-20 right-4 glass-panel rounded-lg px-4 py-2 text-sm text-emerald-400 font-mono border border-emerald-500/30 animate-pulse';
+            toast.textContent = `Scene "${newShot.title}" added successfully!`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        });
+    </script>
+</body>
+</html>
