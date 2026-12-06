@@ -348,8 +348,8 @@
                             class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
                     </div>
                     <div class="space-y-2">
-                        <label class="block text-sm font-medium text-zinc-300">Time Range (e.g., 00:30 - 00:35)</label>
-                        <input type="text" id="sceneTimeRange" required placeholder="00:30 - 00:35"
+                        <label class="block text-sm font-medium text-zinc-300">Time Range (e.g., 00:00 - 00:05)</label>
+                        <input type="text" id="sceneTimeRange" required placeholder="00:00 - 00:05"
                             class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
                     </div>
                     <div class="space-y-2">
@@ -497,6 +497,21 @@
             }
         ];
 
+        // Your own scenes start at 00:00, continue from each other and are
+        // numbered from 1. The six shots above are examples and never move.
+        let mySceneCount = 0;
+        let myTimelineEnd = 0;
+        const DEFAULT_SCENE_SECONDS = 5;
+
+        function nextMyTimeRange() {
+            return formatTime(myTimelineEnd) + ' - ' + formatTime(myTimelineEnd + DEFAULT_SCENE_SECONDS);
+        }
+
+        function rangeStartSeconds(range) {
+            const match = String(range).match(/([0-9]{1,2}):([0-9]{2})[ ]*-[ ]*([0-9]{1,2}):([0-9]{2})/);
+            return match ? parseInt(match[1], 10) * 60 + parseInt(match[2], 10) : null;
+        }
+
         // Modal functions
         function openPlayerModal() {
             const modal = document.getElementById('playerModal');
@@ -565,7 +580,7 @@
                                  onclick="openDetailModal('${shot.id}')">
                                 <div class="flex items-center space-x-3">
                                     <div class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center font-mono text-amber-400">
-                                        ${index + 1}
+                                        ${shot.myNumber || index + 1}
                                     </div>
                                     <div>
                                         <p class="text-sm font-bold text-white">${shot.title}</p>
@@ -625,6 +640,11 @@
         function openAddSceneModal() {
             document.getElementById('addSceneModal').classList.remove('hidden');
             document.getElementById('addSceneModal').classList.add('items-center');
+            // Your scenes start from the beginning, not after the examples.
+            const rangeField = document.getElementById('sceneTimeRange');
+            if (!rangeField.value.trim()) {
+                rangeField.value = nextMyTimeRange();
+            }
             document.getElementById('sceneTitle').focus();
         }
 
@@ -719,14 +739,15 @@
             
             const colorIndex = index % colorClasses.length;
             
-            const shotNumber = (index + 1).toString().padStart(2, '0');
+            const shotNumber = (shot.myNumber || index + 1).toString().padStart(2, '0');
+            const shotLabel = shot.myNumber ? 'Your Shot' : 'Shot';
             
             return `
                 <div class="glass-panel rounded-xl overflow-hidden flex flex-col justify-between group hover:border-accent/50 transition-all duration-300" data-shot-id="${shot.id}">
                     <div class="bg-card h-48 relative overflow-hidden flex items-center justify-center border-b border-border">
                         <div class="absolute inset-0 bg-gradient-to-tr ${colorClasses[colorIndex]} to-transparent opacity-60"></div>
                         <div class="text-center p-4 z-10">
-                            <span class="text-xs font-mono ${textColorClasses[colorIndex]} font-bold uppercase tracking-wider">Shot ${shotNumber} &bull; ${shot.timeRange}</span>
+                            <span class="text-xs font-mono ${textColorClasses[colorIndex]} font-bold uppercase tracking-wider">${shotLabel} ${shotNumber} &bull; ${shot.timeRange}</span>
                             <h4 class="text-lg font-bold text-white mt-1">${shot.title}</h4>
                             <p class="text-xs text-zinc-400 mt-1">${shot.cameraType || 'Custom Shot'}</p>
                         </div>
@@ -783,10 +804,17 @@
             
             // Generate prompt
             const prompt = generateSeedancePrompt(formData);
+
+            // Your own timeline: number this scene and remember where it ends.
+            mySceneCount += 1;
+            const startSeconds = rangeStartSeconds(formData.timeRange);
+            myTimelineEnd = (startSeconds === null ? myTimelineEnd : startSeconds)
+                + parseDuration(formData.timeRange);
             
             // Create new shot object
             const newShot = {
                 id: `shot-${shotData.length + 1}`,
+                myNumber: mySceneCount,
                 title: formData.title,
                 timeRange: formData.timeRange,
                 description: formData.description,
