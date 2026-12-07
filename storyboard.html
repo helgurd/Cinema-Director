@@ -304,7 +304,7 @@
     <div id="addSceneModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
         <div class="bg-card rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-border">
             <div class="p-4 border-b border-border flex items-center justify-between">
-                <h2 class="text-lg font-bold text-white">Add New Scene</h2>
+                <h2 class="text-lg font-bold text-white" id="sceneModalTitle">Add New Scene</h2>
                 <button onclick="closeAddSceneModal()" class="w-8 h-8 rounded-full bg-border hover:bg-accent/20 flex items-center justify-center transition cursor-pointer">
                     <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
@@ -320,8 +320,9 @@
                         <input type="text" id="sceneTimeRange" required placeholder="00:00 - 00:05" class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
                     </div>
                     <div class="space-y-2">
-                        <label class="block text-sm font-medium text-zinc-300">Visual Description</label>
-                        <textarea id="sceneDescription" required rows="4" placeholder="Describe what happens in this scene..." class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent resize-none"></textarea>
+                        <label class="block text-sm font-medium text-zinc-300">What happens in the shot</label>
+                        <textarea id="sceneDescription" required rows="3" placeholder="e.g. A cyclist weaves through neon-lit rain, tyres spraying water" class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent resize-none"></textarea>
+                        <p class="text-[11px] text-zinc-500 font-mono">One plain sentence is enough &mdash; the choices below build the detailed prompt.</p>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-2">
@@ -362,6 +363,63 @@
                             </select>
                         </div>
                     </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-zinc-300">Camera Movement</label>
+                            <select id="sceneMovement" class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                                <option value="">Leave it to the scene</option>
+                                <option value="Static / Locked-off">Static / Locked-off</option>
+                                <option value="Slow Dolly In">Slow Dolly In</option>
+                                <option value="Dolly Out / Pull-Back">Dolly Out / Pull-Back</option>
+                                <option value="Pan (Left to Right)">Pan (Left to Right)</option>
+                                <option value="Tilt Up">Tilt Up</option>
+                                <option value="Crane Up / Down">Crane Up / Down</option>
+                                <option value="Orbital 360&deg;">Orbital 360&deg;</option>
+                                <option value="Handheld Follow">Handheld Follow</option>
+                                <option value="Speed Ramp">Speed Ramp</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-zinc-300">Lens</label>
+                            <select id="sceneLens" class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                                <option value="">Auto lens</option>
+                                <option value="14mm Ultra-Wide">14mm Ultra-Wide</option>
+                                <option value="24mm Wide">24mm Wide</option>
+                                <option value="35mm Classic">35mm Classic</option>
+                                <option value="50mm Standard">50mm Standard</option>
+                                <option value="85mm Portrait">85mm Portrait</option>
+                                <option value="100mm Macro">100mm Macro</option>
+                                <option value="Anamorphic 40mm">Anamorphic 40mm</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-zinc-300">Mood</label>
+                            <select id="sceneMood" class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                                <option value="">Neutral</option>
+                                <option value="Whimsical">Whimsical</option>
+                                <option value="Cozy">Cozy</option>
+                                <option value="Tense">Tense</option>
+                                <option value="Epic">Epic</option>
+                                <option value="Dreamlike">Dreamlike</option>
+                                <option value="Melancholic">Melancholic</option>
+                                <option value="Gritty">Gritty</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-sm font-medium text-zinc-300">Look / Style Preset</label>
+                            <select id="sceneStylePreset" class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                                <option value="3D Animation (Pixar-style)" selected>3D Animation (Pixar-style)</option>
+                                <option value="Photoreal Cinematic">Photoreal Cinematic</option>
+                                <option value="Anime">Anime</option>
+                                <option value="Stop-Motion">Stop-Motion</option>
+                                <option value="Claymation">Claymation</option>
+                                <option value="Film Noir">Film Noir</option>
+                                <option value="Documentary">Documentary</option>
+                            </select>
+                        </div>
+                    </div>
                     <div class="space-y-2">
                         <label class="block text-sm font-medium text-zinc-300">Key Visual Focus</label>
                         <input type="text" id="sceneKeyVisual" placeholder="What should be the main visual focus?" class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
@@ -379,6 +437,21 @@
                             <option value="--ar 9:16">9:16 (Vertical/Reels)</option>
                             <option value="--ar 21:9">21:9 (Ultrawide Cinema)</option>
                         </select>
+                                            <label class="flex items-start space-x-2 text-xs text-zinc-400 pt-1 cursor-pointer">
+                            <input type="checkbox" id="sceneQuality" checked class="w-4 h-4 mt-0.5 accent-amber-500">
+                            <span>Add the technical tags automatically (4K, smooth motion, no text overlays)</span>
+                        </label>
+</div>
+                    <div class="space-y-2 rounded-xl border border-amber-500/25 bg-amber-500/5 p-4">
+                        <div class="flex items-center justify-between space-x-3">
+                            <label for="scenePromptPreview" class="block text-sm font-semibold text-amber-300">Your AI prompt &mdash; built for you</label>
+                            <div class="flex items-center space-x-2 shrink-0">
+                                <button type="button" onclick="refreshPromptPreview(true)" class="px-3 py-1 rounded-md bg-border hover:bg-zinc-700 text-white text-xs font-mono transition cursor-pointer">Rebuild</button>
+                                <button type="button" onclick="copyPreviewPrompt()" class="px-3 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-mono transition cursor-pointer">Copy</button>
+                            </div>
+                        </div>
+                        <textarea id="scenePromptPreview" rows="4" spellcheck="false" class="w-full bg-black/60 border border-border rounded-lg px-4 py-3 text-xs font-mono leading-relaxed text-amber-100 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent resize-none"></textarea>
+                        <p class="text-[11px] text-zinc-400 font-mono">Pick a few options and this writes itself. Type in the box if you want it your way &mdash; that text is what gets saved.</p>
                     </div>
                     <div class="pt-4 border-t border-border/60 flex space-x-3 justify-end">
                         <button type="button" onclick="closeAddSceneModal()" class="px-6 py-2 rounded-lg bg-border hover:bg-zinc-700 text-white font-medium transition">
@@ -386,7 +459,7 @@
                         </button>
                         <button type="submit" class="px-6 py-2 rounded-lg bg-accent hover:bg-amber-400 text-black font-bold transition shadow-lg shadow-accent/20">
                             <svg class="w-4 h-4 fill-current inline mr-2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-                            Generate & Add Scene
+                            <span id="sceneSubmitLabel">Generate & Add Scene</span>
                         </button>
                     </div>
                 </form>
@@ -560,6 +633,48 @@
             card.appendChild(button);
         }
 
+        // A small pencil on your own shots reopens the form with everything filled in.
+        function addEditButton(card) {
+            if (!card || card.querySelector('[data-edit-shot]')) return;
+            const shotId = card.getAttribute('data-shot-id');
+            const shot = shotById(shotId);
+            if (!shot || !shot.mine) return;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.setAttribute('data-edit-shot', shotId);
+            button.setAttribute('aria-label', 'Edit shot');
+            button.title = 'Edit this shot';
+            button.textContent = '\u270E';
+            button.style.cssText = 'position:absolute;top:12px;right:48px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:9999px;z-index:20;background:rgba(0,0,0,0.65);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:13px;line-height:1;cursor:pointer;transition:background 150ms ease,border-color 150ms ease';
+            button.addEventListener('mouseenter', () => {
+                button.style.background = 'rgba(245,158,11,0.9)';
+                button.style.borderColor = 'rgba(251,191,36,0.9)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.background = 'rgba(0,0,0,0.65)';
+                button.style.borderColor = 'rgba(255,255,255,0.3)';
+            });
+            button.addEventListener('click', event => {
+                event.preventDefault();
+                event.stopPropagation();
+                openAddSceneModal(shotId);
+            });
+            card.classList.add('relative');
+            card.appendChild(button);
+        }
+
+        // Redraw one card in place once a shot has been edited.
+        function renderShotCard(shot) {
+            const card = shotCards().find(item => item.getAttribute('data-shot-id') === shot.id);
+            if (!card) return;
+            const holder = document.createElement('div');
+            holder.innerHTML = createShotCard(shot, shotData.indexOf(shot)).trim();
+            const newCard = holder.firstElementChild;
+            card.replaceWith(newCard);
+            addRemoveButton(newCard);
+            addEditButton(newCard);
+        }
+
         // Keep the labels in step with the cards after an add or a remove.
         function refreshShotNumbers() {
             shotCards().forEach(card => {
@@ -576,6 +691,7 @@
                     card.setAttribute('data-shot-id', shotData[index].id);
                 }
                 addRemoveButton(card);
+                addEditButton(card);
             });
         }
 
@@ -643,7 +759,7 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <h3 class="text-xs font-mono uppercase text-zinc-400 mb-1">Camera</h3>
-                            <p class="text-sm text-zinc-200">${shot.camera}</p>
+                            <p class="text-sm text-zinc-200">${shot.camera}${shot.movement ? ' \u2022 ' + shot.movement : ''}</p>
                         </div>
                         <div>
                             <h3 class="text-xs font-mono uppercase text-zinc-400 mb-1">Lighting</h3>
@@ -738,64 +854,206 @@
         });
 
         // Add Scene Modal Functions
-        function openAddSceneModal() {
-            document.getElementById('addSceneModal').classList.remove('hidden');
-            document.getElementById('addSceneModal').classList.add('items-center');
-            const rangeField = document.getElementById('sceneTimeRange');
-            if (rangeField && !rangeField.value.trim()) {
-                const start = nextOwnStart();
-                rangeField.value = formatTime(start) + ' - ' + formatTime(start + 5);
+        // Set the form up for a brand new scene, or fill it in when editing a shot.
+        function openAddSceneModal(editId) {
+            const modal = document.getElementById('addSceneModal');
+            document.getElementById('addSceneForm').reset();
+            editingShotId = editId || null;
+            promptEdited = false;
+
+            const shot = editingShotId ? shotById(editingShotId) : null;
+            const previous = ownShots()[ownShots().length - 1] || null;
+            const look = shot || previous || {};
+
+            document.getElementById('sceneModalTitle').textContent = shot ? 'Edit This Shot' : 'Add New Scene';
+            document.getElementById('sceneSubmitLabel').textContent = shot ? 'Save Changes' : 'Generate & Add Scene';
+
+            if (shot) {
+                document.getElementById('sceneTitle').value = shot.title || '';
+                document.getElementById('sceneTimeRange').value = shot.timeRange || '';
+                document.getElementById('sceneDescription').value = shot.description || '';
+                document.getElementById('sceneCamera').value = shot.camera || '';
+                document.getElementById('sceneLighting').value = shot.lighting || '';
+                document.getElementById('sceneMovement').value = shot.movement || '';
+                document.getElementById('sceneLens').value = shot.lens || '';
+                document.getElementById('sceneMood').value = shot.mood || '';
+                document.getElementById('sceneStylePreset').value = shot.stylePreset || DEFAULT_STYLE;
+                document.getElementById('sceneKeyVisual').value = shot.keyVisual || '';
+                document.getElementById('sceneStyle').value = shot.style || '';
+                document.getElementById('sceneAspect').value = shot.aspect || '--ar 16:9';
+                document.getElementById('sceneQuality').checked = shot.quality !== false;
+            } else {
+                const rangeField = document.getElementById('sceneTimeRange');
+                if (rangeField && !rangeField.value.trim()) {
+                    const start = nextOwnStart();
+                    rangeField.value = formatTime(start) + ' - ' + formatTime(start + 5);
+                }
+                // Carry the look of your last scene over, so a sequence stays consistent.
+                document.getElementById('sceneLens').value = look.lens || '';
+                document.getElementById('sceneMood').value = look.mood || '';
+                document.getElementById('sceneStylePreset').value = look.stylePreset || DEFAULT_STYLE;
+                document.getElementById('sceneAspect').value = look.aspect || '--ar 16:9';
             }
+
+            const preview = document.getElementById('scenePromptPreview');
+            if (shot && shot.prompt) {
+                preview.value = shot.prompt;
+                promptEdited = true;
+            } else {
+                refreshPromptPreview(true);
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('items-center');
             document.getElementById('sceneTitle').focus();
         }
 
         function closeAddSceneModal() {
             document.getElementById('addSceneModal').classList.add('hidden');
             document.getElementById('addSceneForm').reset();
+            editingShotId = null;
+            promptEdited = false;
         }
 
-        // Generate Seedance-2.0 prompt from scene details
-        function generateSeedancePrompt(formData) {
-            const { title, description, camera, lighting, keyVisual, style, aspect } = formData;
-            
-            // Build the prompt components
-            const parts = [];
-            
-            // Base style
-            parts.push("3D animation");
-            
-            // Scene description
-            parts.push(description);
-            
-            // Camera
-            if (camera && camera !== "Custom") {
-                parts.push(camera.toLowerCase());
+        // ---- The choices that build the prompt for you ----
+        let editingShotId = null;
+        let promptEdited = false;
+
+        const DEFAULT_STYLE = '3D Animation (Pixar-style)';
+        const QUALITY_TAGS = '4K, ultra-detailed, smooth natural motion, consistent geometry, no text overlays';
+
+        const PROMPT_PRESETS = {
+            movement: {
+                'Static / Locked-off': 'locked-off static camera',
+                'Slow Dolly In': 'slow dolly in',
+                'Dolly Out / Pull-Back': 'smooth pull-back',
+                'Pan (Left to Right)': 'steady pan',
+                'Tilt Up': 'tilt up',
+                'Crane Up / Down': 'crane movement',
+                'Orbital 360°': 'orbital 360 degree movement',
+                'Handheld Follow': 'handheld follow',
+                'Speed Ramp': 'speed ramp'
+            },
+            lens: {
+                '14mm Ultra-Wide': '14mm ultra-wide lens',
+                '24mm Wide': '24mm wide lens',
+                '35mm Classic': '35mm lens',
+                '50mm Standard': '50mm lens',
+                '85mm Portrait': '85mm lens, shallow depth of field',
+                '100mm Macro': '100mm macro lens, extreme close detail',
+                'Anamorphic 40mm': 'anamorphic 40mm lens, horizontal flares'
+            },
+            mood: {
+                'Whimsical': 'whimsical, playful mood',
+                'Cozy': 'cozy, warm mood',
+                'Tense': 'tense, suspenseful mood',
+                'Epic': 'epic, larger-than-life mood',
+                'Dreamlike': 'dreamlike, surreal mood',
+                'Melancholic': 'quiet, melancholic mood',
+                'Gritty': 'gritty, grounded mood'
+            },
+            style: {
+                '3D Animation (Pixar-style)': 'Pixar-style 3D animation, rich tactile textures, soft global illumination',
+                'Photoreal Cinematic': 'photorealistic live-action, cinematic film quality, subtle grain',
+                'Anime': 'anime, cel-shaded, hand-painted backgrounds',
+                'Stop-Motion': 'stop-motion animation, miniature set, handcrafted texture',
+                'Claymation': 'claymation, soft plasticine texture',
+                'Film Noir': 'film noir, high-contrast black and white, hard shadow shapes',
+                'Documentary': 'documentary realism, natural colour, handheld feel'
             }
-            
-            // Lighting
-            if (lighting && lighting !== "Custom") {
-                parts.push(lighting.toLowerCase());
-            }
-            
-            // Key visual
-            if (keyVisual) {
-                parts.push(keyVisual);
-            }
-            
-            // Style keywords
-            if (style) {
-                parts.push(style);
-            } else {
-                parts.push("Pixar style, detailed textures, vibrant toy colors, cinematic composition");
-            }
-            
-            // Aspect ratio
-            if (aspect) {
-                parts.push(aspect);
-            }
-            
-            return parts.join(", ");
+        };
+
+        function fieldValue(id) {
+            const element = document.getElementById(id);
+            return element ? element.value : '';
         }
+
+        function currentFormValues() {
+            const quality = document.getElementById('sceneQuality');
+            return {
+                title: fieldValue('sceneTitle').trim(),
+                timeRange: fieldValue('sceneTimeRange').trim(),
+                description: fieldValue('sceneDescription').trim(),
+                camera: fieldValue('sceneCamera'),
+                lighting: fieldValue('sceneLighting'),
+                movement: fieldValue('sceneMovement'),
+                lens: fieldValue('sceneLens'),
+                mood: fieldValue('sceneMood'),
+                stylePreset: fieldValue('sceneStylePreset'),
+                keyVisual: fieldValue('sceneKeyVisual').trim(),
+                style: fieldValue('sceneStyle').trim(),
+                aspect: fieldValue('sceneAspect'),
+                quality: quality ? quality.checked : true
+            };
+        }
+
+        // Turn the choices into one clean prompt, so nothing has to be written by hand.
+        function buildPrompt(values) {
+            const parts = [];
+            parts.push(PROMPT_PRESETS.style[values.stylePreset] || PROMPT_PRESETS.style[DEFAULT_STYLE]);
+            if (values.description) parts.push(values.description.replace(/\s*\.\s*$/, ''));
+
+            const movement = PROMPT_PRESETS.movement[values.movement] || '';
+            if (values.camera && values.camera !== 'Custom') {
+                parts.push(movement ? values.camera + ' with a ' + movement : values.camera);
+            } else if (movement) {
+                parts.push(movement);
+            }
+
+            const lens = PROMPT_PRESETS.lens[values.lens];
+            if (lens) parts.push(lens);
+
+            if (values.lighting && values.lighting !== 'Custom') parts.push(values.lighting + ' lighting');
+
+            const mood = PROMPT_PRESETS.mood[values.mood];
+            if (mood) parts.push(mood);
+
+            if (values.keyVisual) parts.push('main focus: ' + values.keyVisual);
+            if (values.style) parts.push(values.style);
+            if (values.quality) parts.push(QUALITY_TAGS);
+            if (values.aspect) parts.push(values.aspect);
+
+            return parts.join(', ');
+        }
+
+        function refreshPromptPreview(force) {
+            const box = document.getElementById('scenePromptPreview');
+            if (!box) return;
+            if (promptEdited && !force) return;
+            box.value = buildPrompt(currentFormValues());
+            promptEdited = false;
+        }
+
+        function copyPreviewPrompt() {
+            const box = document.getElementById('scenePromptPreview');
+            if (!box) return;
+            navigator.clipboard.writeText(box.value).then(() => showSimpleToast('Prompt copied to clipboard!'));
+        }
+
+        function showSimpleToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-20 right-4 glass-panel rounded-lg px-4 py-2 text-sm text-emerald-400 font-mono border border-emerald-500/30';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Every choice refreshes the preview, so the prompt is never a surprise.
+        (function bindPromptPreview() {
+            const form = document.getElementById('addSceneForm');
+            if (!form) return;
+            form.addEventListener('input', event => {
+                if (event.target && event.target.id === 'scenePromptPreview') {
+                    promptEdited = true;
+                    return;
+                }
+                refreshPromptPreview();
+            });
+            form.addEventListener('change', event => {
+                if (event.target && event.target.id === 'scenePromptPreview') return;
+                refreshPromptPreview();
+            });
+        })();
 
         // Parse duration from time range (e.g., "00:30 - 00:35" -> 5 seconds)
         function parseDuration(timeRange) {
@@ -858,7 +1116,7 @@
                             <p class="text-sm text-zinc-200">${shot.description}</p>
                         </div>
                         <div class="pt-3 border-t border-border/60 grid grid-cols-2 gap-2 text-xs font-mono text-zinc-400">
-                            <div><strong class="text-white">Camera:</strong> ${shot.camera}</div>
+                            <div><strong class="text-white">Camera:</strong> ${shot.camera}${shot.movement ? ' &bull; ' + shot.movement : ''}${shot.lens ? ' &bull; ' + shot.lens : ''}</div>
                             <div><strong class="text-white">Lighting:</strong> ${shot.lighting}</div>
                         </div>
                     </div>
@@ -867,18 +1125,16 @@
         }
 
         // Add new scene to grid and data
+        // Add new scene to grid and data
         function addSceneToGrid(shot) {
-            const grid = document.querySelector('.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3');
-            const newIndex = shotData.length - 1; // Already added to array
-            const cardHTML = createShotCard(shot, newIndex);
-            
-            // Create a temporary div to parse the HTML
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = cardHTML.trim();
-            const newCard = tempDiv.firstElementChild;
-            
+            const grid = shotGrid();
+            if (!grid) return;
+            const holder = document.createElement('div');
+            holder.innerHTML = createShotCard(shot, shotData.indexOf(shot)).trim();
+            const newCard = holder.firstElementChild;
             grid.appendChild(newCard);
             addRemoveButton(newCard);
+            addEditButton(newCard);
         }
 
         // Update shot count and total duration displays
@@ -887,56 +1143,48 @@
             document.getElementById('totalDuration').textContent = calculateTotalDuration();
         }
 
-        // Handle form submission
+        // Save a new scene, or save the changes when a shot is being edited.
         document.getElementById('addSceneForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            const formData = {
-                title: document.getElementById('sceneTitle').value.trim(),
-                timeRange: document.getElementById('sceneTimeRange').value.trim(),
-                description: document.getElementById('sceneDescription').value.trim(),
-                camera: document.getElementById('sceneCamera').value,
-                lighting: document.getElementById('sceneLighting').value,
-                keyVisual: document.getElementById('sceneKeyVisual').value.trim(),
-                style: document.getElementById('sceneStyle').value.trim(),
-                aspect: document.getElementById('sceneAspect').value
-            };
-            
-            // Generate prompt
-            const prompt = generateSeedancePrompt(formData);
-            
-            // Create new shot object
-            const newShot = {
-                id: uniqueShotId(),
-                mine: true,
-                title: formData.title,
-                timeRange: formData.timeRange,
-                description: formData.description,
-                camera: formData.camera,
-                cameraType: formData.camera, // For display
-                lighting: formData.lighting,
-                keyVisual: formData.keyVisual,
+
+            const values = currentFormValues();
+            const previewBox = document.getElementById('scenePromptPreview');
+            const prompt = (previewBox && previewBox.value.trim()) || buildPrompt(values);
+            const fields = {
+                title: values.title,
+                timeRange: values.timeRange,
+                description: values.description,
+                camera: values.camera,
+                cameraType: values.camera,
+                lighting: values.lighting,
+                movement: values.movement,
+                lens: values.lens,
+                mood: values.mood,
+                stylePreset: values.stylePreset,
+                keyVisual: values.keyVisual,
+                style: values.style,
+                aspect: values.aspect,
+                quality: values.quality,
                 prompt: prompt
             };
-            
-            // Add to shotData array
+
+            const editing = editingShotId ? shotById(editingShotId) : null;
+            if (editing) {
+                Object.assign(editing, fields);
+                renderShotCard(editing);
+                refreshShotNumbers();
+                updateCounters();
+                closeAddSceneModal();
+                showSimpleToast('Shot updated \u2014 prompt rebuilt');
+                return;
+            }
+
+            const newShot = Object.assign({ id: uniqueShotId(), mine: true }, fields);
             shotData.push(newShot);
-            
-            // Add to grid
             addSceneToGrid(newShot);
-            
-            // Update counters
             updateCounters();
-            
-            // Close modal and reset form
             closeAddSceneModal();
-            
-            // Show success toast
-            const toast = document.createElement('div');
-            toast.className = 'fixed top-20 right-4 glass-panel rounded-lg px-4 py-2 text-sm text-emerald-400 font-mono border border-emerald-500/30 animate-pulse';
-            toast.textContent = `Scene "${newShot.title}" added successfully!`;
-            document.body.appendChild(toast);
-            setTimeout(() => toast.remove(), 3000);
+            showSimpleToast('Scene "' + newShot.title + '" added successfully!');
         });
     </script>
 </body>
