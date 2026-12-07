@@ -2,47 +2,15 @@
 <html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
+    <meta name="description" content="A browser-based storyboard editor: write each shot, set its camera angle and lighting, then play the scenes back in order. An interactive project by Helgurd.com.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cinema Director: 3D Animated Boy Building Lego</title>
+    <title>Cinema Director — Interactive Storyboard | Helgurd.com</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/wp-content/plugins/helgurd-thirteen/assets/icons/cinema-icon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/wp-content/plugins/helgurd-thirteen/assets/icons/cinema-icon-192.png">
+    <link rel="apple-touch-icon" href="/wp-content/plugins/helgurd-thirteen/assets/icons/cinema-icon-180.png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        background: '#0a0a0f',
-                        surface: '#13131c',
-                        card: '#1b1b26',
-                        border: '#2a2a3c',
-                        accent: {
-                            DEFAULT: '#f59e0b', // Lego Amber Gold
-                            secondary: '#3b82f6', // Cinematic Blue
-                            tertiary: '#ef4444' // Lego Red
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['SF Pro Display', 'Inter', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #0a0a0f;
-            color: #f3f4f6;
-        }
-        .glow-accent {
-            box-shadow: 0 0 30px rgba(245, 158, 11, 0.15);
-        }
-        .glass-panel {
-            background: rgba(19, 19, 28, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(42, 42, 60, 0.6);
-        }
-    </style>
+    <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{background:'#0a0a0f',surface:'#13131c',card:'#1b1b26',border:'#2a2a3c',accent:{DEFAULT:'#f59e0b',secondary:'#3b82f6',tertiary:'#ef4444'}},fontFamily:{sans:['SF Pro Display','Inter','system-ui','sans-serif'],mono:['JetBrains Mono','monospace']}}}}</script>
+    <style>body{background-color:#0a0a0f;color:#f3f4f6}.glow-accent{box-shadow:0 0 30px rgba(245,158,11,.15)}.glass-panel{background:rgba(19,19,28,.7);backdrop-filter:blur(12px);border:1px solid rgba(42,42,60,.6)}.hg-back-link{display:inline-flex;align-items:center;margin-bottom:8px;padding:5px 11px;border-radius:999px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fbbf24;font-size:12px;font-weight:700;line-height:1;text-decoration:none;transition:background-color .2s ease , border-color .2s ease}.hg-back-link:hover{background:rgba(245,158,11,.2);border-color:rgba(245,158,11,.55)}</style>
 </head>
 <body class="min-h-screen selection:bg-accent selection:text-black">
     <!-- Top Header -->
@@ -52,6 +20,7 @@
                 CD
             </div>
             <div>
+                <a class="hg-back-link" href="/projects/">&larr; Back to projects</a>
                 <h1 class="text-lg font-bold tracking-tight text-white">Cinema Director</h1>
                 <p class="text-xs text-zinc-400 font-mono">Interactive Storyboard & Video Generator Suite</p>
             </div>
@@ -344,24 +313,20 @@
                 <form id="addSceneForm" class="space-y-6">
                     <div class="space-y-2">
                         <label class="block text-sm font-medium text-zinc-300">Scene Title</label>
-                        <input type="text" id="sceneTitle" required placeholder="e.g., The Secret Passage Discovery"
-                            class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                        <input type="text" id="sceneTitle" required placeholder="e.g., The Secret Passage Discovery" class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
                     </div>
                     <div class="space-y-2">
-                        <label class="block text-sm font-medium text-zinc-300">Time Range (e.g., 00:00 - 00:05)</label>
-                        <input type="text" id="sceneTimeRange" required placeholder="00:00 - 00:05"
-                            class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                        <label class="block text-sm font-medium text-zinc-300">Time Range (e.g., 00:30 - 00:35)</label>
+                        <input type="text" id="sceneTimeRange" required placeholder="00:30 - 00:35" class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
                     </div>
                     <div class="space-y-2">
                         <label class="block text-sm font-medium text-zinc-300">Visual Description</label>
-                        <textarea id="sceneDescription" required rows="4" placeholder="Describe what happens in this scene..."
-                            class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent resize-none"></textarea>
+                        <textarea id="sceneDescription" required rows="4" placeholder="Describe what happens in this scene..." class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent resize-none"></textarea>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="space-y-2">
                             <label class="block text-sm font-medium text-zinc-300">Camera Angle</label>
-                            <select id="sceneCamera" required
-                                class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                            <select id="sceneCamera" required class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
                                 <option value="">Select camera angle</option>
                                 <option value="Wide Establishing Shot">Wide Establishing Shot</option>
                                 <option value="Medium Shot">Medium Shot</option>
@@ -379,8 +344,7 @@
                         </div>
                         <div class="space-y-2">
                             <label class="block text-sm font-medium text-zinc-300">Lighting Style</label>
-                            <select id="sceneLighting" required
-                                class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                            <select id="sceneLighting" required class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
                                 <option value="">Select lighting</option>
                                 <option value="Golden Hour / Magic Hour">Golden Hour / Magic Hour</option>
                                 <option value="Soft Diffused / Overcast">Soft Diffused / Overcast</option>
@@ -400,13 +364,11 @@
                     </div>
                     <div class="space-y-2">
                         <label class="block text-sm font-medium text-zinc-300">Key Visual Focus</label>
-                        <input type="text" id="sceneKeyVisual" placeholder="What should be the main visual focus?"
-                            class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                        <input type="text" id="sceneKeyVisual" placeholder="What should be the main visual focus?" class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
                     </div>
                     <div class="space-y-2">
                         <label class="block text-sm font-medium text-zinc-300">Style / Mood Keywords (comma-separated)</label>
-                        <input type="text" id="sceneStyle" placeholder="Pixar style, cinematic, whimsical, detailed textures"
-                            class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
+                        <input type="text" id="sceneStyle" placeholder="Pixar style, cinematic, whimsical, detailed textures" class="w-full bg-black/50 border border-border rounded-lg px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-transparent">
                     </div>
                     <div class="space-y-2">
                         <label class="block text-sm font-medium text-zinc-300">Aspect Ratio</label>
@@ -497,21 +459,6 @@
             }
         ];
 
-        // Your own scenes start at 00:00, continue from each other and are
-        // numbered from 1. The six shots above are examples and never move.
-        let mySceneCount = 0;
-        let myTimelineEnd = 0;
-        const DEFAULT_SCENE_SECONDS = 5;
-
-        function nextMyTimeRange() {
-            return formatTime(myTimelineEnd) + ' - ' + formatTime(myTimelineEnd + DEFAULT_SCENE_SECONDS);
-        }
-
-        function rangeStartSeconds(range) {
-            const match = String(range).match(/([0-9]{1,2}):([0-9]{2})[ ]*-[ ]*([0-9]{1,2}):([0-9]{2})/);
-            return match ? parseInt(match[1], 10) * 60 + parseInt(match[2], 10) : null;
-        }
-
         // Modal functions
         function openPlayerModal() {
             const modal = document.getElementById('playerModal');
@@ -580,7 +527,7 @@
                                  onclick="openDetailModal('${shot.id}')">
                                 <div class="flex items-center space-x-3">
                                     <div class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center font-mono text-amber-400">
-                                        ${shot.myNumber || index + 1}
+                                        ${index + 1}
                                     </div>
                                     <div>
                                         <p class="text-sm font-bold text-white">${shot.title}</p>
@@ -640,11 +587,6 @@
         function openAddSceneModal() {
             document.getElementById('addSceneModal').classList.remove('hidden');
             document.getElementById('addSceneModal').classList.add('items-center');
-            // Your scenes start from the beginning, not after the examples.
-            const rangeField = document.getElementById('sceneTimeRange');
-            if (!rangeField.value.trim()) {
-                rangeField.value = nextMyTimeRange();
-            }
             document.getElementById('sceneTitle').focus();
         }
 
@@ -739,15 +681,14 @@
             
             const colorIndex = index % colorClasses.length;
             
-            const shotNumber = (shot.myNumber || index + 1).toString().padStart(2, '0');
-            const shotLabel = shot.myNumber ? 'Your Shot' : 'Shot';
+            const shotNumber = (index + 1).toString().padStart(2, '0');
             
             return `
                 <div class="glass-panel rounded-xl overflow-hidden flex flex-col justify-between group hover:border-accent/50 transition-all duration-300" data-shot-id="${shot.id}">
                     <div class="bg-card h-48 relative overflow-hidden flex items-center justify-center border-b border-border">
                         <div class="absolute inset-0 bg-gradient-to-tr ${colorClasses[colorIndex]} to-transparent opacity-60"></div>
                         <div class="text-center p-4 z-10">
-                            <span class="text-xs font-mono ${textColorClasses[colorIndex]} font-bold uppercase tracking-wider">${shotLabel} ${shotNumber} &bull; ${shot.timeRange}</span>
+                            <span class="text-xs font-mono ${textColorClasses[colorIndex]} font-bold uppercase tracking-wider">Shot ${shotNumber} &bull; ${shot.timeRange}</span>
                             <h4 class="text-lg font-bold text-white mt-1">${shot.title}</h4>
                             <p class="text-xs text-zinc-400 mt-1">${shot.cameraType || 'Custom Shot'}</p>
                         </div>
@@ -804,17 +745,10 @@
             
             // Generate prompt
             const prompt = generateSeedancePrompt(formData);
-
-            // Your own timeline: number this scene and remember where it ends.
-            mySceneCount += 1;
-            const startSeconds = rangeStartSeconds(formData.timeRange);
-            myTimelineEnd = (startSeconds === null ? myTimelineEnd : startSeconds)
-                + parseDuration(formData.timeRange);
             
             // Create new shot object
             const newShot = {
                 id: `shot-${shotData.length + 1}`,
-                myNumber: mySceneCount,
                 title: formData.title,
                 timeRange: formData.timeRange,
                 description: formData.description,
@@ -845,5 +779,5 @@
             setTimeout(() => toast.remove(), 3000);
         });
     </script>
-</body>
+<script>(function(){if(typeof openAddSceneModal!=='function'||typeof shotData==='undefined')return;var DEFAULT_SECONDS=5;var GRID_SELECTOR='.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3';var myCount=0;function pad(n){return(n<10?'0':'')+n;}function fmt(total){return pad(Math.floor(total/60))+':'+pad(total%60);}function read(range){var m=String(range).match(/([0-9]{1,2}):([0-9]{2})[ ]*-[ ]*([0-9]{1,2}):([0-9]{2})/);if(!m)return null;return{start:parseInt(m[1],10)*60+parseInt(m[2],10),end:parseInt(m[3],10)*60+parseInt(m[4],10)};}function isMine(shot){return!!(shot&&shot.myNumber);}function mine(){var list=[];for(var i=0;i<shotData.length;i++){if(isMine(shotData[i]))list.push(shotData[i]);}return list;}function shotById(id){for(var i=0;i<shotData.length;i++){if(shotData[i].id===id)return shotData[i];}return null;}function indexOfShot(id){for(var i=0;i<shotData.length;i++){if(shotData[i].id===id)return i;}return-1;}function grid(){return document.querySelector(GRID_SELECTOR);}function cards(){var g=grid();return g?Array.prototype.filter.call(g.children,function(item){return item.nodeType===1;}):[];}function cardFor(id){var list=cards();for(var i=0;i<list.length;i++){if(list[i].getAttribute('data-shot-id')===id)return list[i];}return null;}function renumberOwn(){var n=0;for(var i=0;i<shotData.length;i++){if(isMine(shotData[i])){n+=1;shotData[i].myNumber=n;}}myCount=n;}function showToast(message,actionLabel,action){var box=document.createElement('div');box.className='fixed top-20 right-4 glass-panel rounded-lg px-4 py-2 text-sm font-mono border z-[200] text-emerald-400 border-emerald-500/30';box.style.display='flex';box.style.alignItems='center';box.style.gap='12px';box.textContent=message;if(action){var link=document.createElement('button');link.type='button';link.textContent=actionLabel;link.className='underline text-amber-400 hover:text-amber-300 cursor-pointer font-mono text-sm';link.addEventListener('click',function(){action();if(box.parentNode)box.parentNode.removeChild(box);});box.appendChild(link);}document.body.appendChild(box);setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box);},7000);}function ownEnd(){var list=mine();for(var i=list.length-1;i>=0;i--){var range=read(list[i].timeRange);if(range)return range.end;}return 0;}var originalOpen=window.openAddSceneModal;window.openAddSceneModal=function(){originalOpen.apply(this,arguments);var field=document.getElementById('sceneTimeRange');if(field&&!field.value.trim()){var start=ownEnd();field.value=fmt(start)+' - '+fmt(start+DEFAULT_SECONDS);}};var originalPush=shotData.push;shotData.push=function(shot){if(shot&&typeof shot.id==='string'){if(shotById(shot.id)){var n=shotData.length+1;while(shotById('shot-'+n))n+=1;shot.id='shot-'+n;}if(!shot.myNumber){myCount+=1;shot.myNumber=myCount;}}return originalPush.apply(this,arguments);};var originalCard=window.createShotCard;if(typeof originalCard==='function'){window.createShotCard=function(shot,index){var html=originalCard.apply(this,arguments);if(shot&&shot.myNumber){html=html.replace('Shot '+pad(index+1),'Your Shot '+pad(shot.myNumber));}return html;};}function decorate(){var list=cards();for(var i=0;i<list.length;i++){var card=list[i];var id=card.getAttribute('data-shot-id');if(!id&&shotData[i]){id=shotData[i].id;card.setAttribute('data-shot-id',id);}if(!id||card.querySelector('[data-remove-shot]'))continue;if((' '+card.className+' ').indexOf(' relative ')<0)card.className+=' relative';var btn=document.createElement('button');btn.type='button';btn.setAttribute('data-remove-shot',id);btn.setAttribute('aria-label','Remove shot');btn.title='Remove this shot';btn.textContent='\u2715';btn.style.position='absolute';btn.style.top='12px';btn.style.right='12px';btn.style.width='28px';btn.style.height='28px';btn.style.display='flex';btn.style.alignItems='center';btn.style.justifyContent='center';btn.style.borderRadius='9999px';btn.style.zIndex='20';btn.style.background='rgba(0,0,0,0.65)';btn.style.border='1px solid rgba(255,255,255,0.3)';btn.style.color='#ffffff';btn.style.fontSize='13px';btn.style.lineHeight='1';btn.style.cursor='pointer';btn.style.transition='background 150ms ease, border-color 150ms ease';btn.addEventListener('mouseenter',function(){this.style.background='rgba(239,68,68,0.9)';this.style.borderColor='rgba(248,113,113,0.9)';});btn.addEventListener('mouseleave',function(){this.style.background='rgba(0,0,0,0.65)';this.style.borderColor='rgba(255,255,255,0.3)';});card.appendChild(btn);}}function syncLabels(){var list=cards();for(var i=0;i<list.length;i++){var card=list[i];var id=card.getAttribute('data-shot-id');var shot=id?shotById(id):null;if(!shot)continue;var index=indexOfShot(id);var spans=card.querySelectorAll('span');for(var k=0;k<spans.length;k++){if(/Shot [0-9]+/.test(spans[k].textContent)){spans[k].textContent=(isMine(shot)?'Your Shot ':'Shot ')+pad(isMine(shot)?shot.myNumber:index+1)+' \u2022 '+shot.timeRange;break;}}}}function removeShot(id){var index=indexOfShot(id);if(index<0)return;var shot=shotData[index];var card=cardFor(id);if(card&&card.parentNode)card.parentNode.removeChild(card);shotData.splice(index,1);renumberOwn();syncLabels();if(typeof updateCounters==='function')updateCounters();showToast('"'+shot.title+'" removed','Undo',function(){shotData.splice(index,0,shot);var g=grid();if(g&&card)g.insertBefore(card,g.children[index]||null);renumberOwn();syncLabels();if(typeof updateCounters==='function')updateCounters();});}document.addEventListener('click',function(event){var target=event.target;var btn=target&&target.closest?target.closest('[data-remove-shot]'):null;if(!btn)return;event.preventDefault();event.stopPropagation();removeShot(btn.getAttribute('data-remove-shot'));});var theGrid=grid();if(theGrid&&window.MutationObserver){new MutationObserver(function(){decorate();}).observe(theGrid,{childList:true});}decorate();function idFromRow(row){var onclick=row.getAttribute('onclick')||'';var m=onclick.match(/openDetailModal\('([^']+)'\)/);return m?m[1]:null;}var originalPlayer=window.openPlayerModal;if(typeof originalPlayer==='function'){window.openPlayerModal=function(){originalPlayer.apply(this,arguments);var player=document.getElementById('shotPlayer');if(!player)return;var hasMine=mine().length>0;var shown=0;var rows=player.querySelectorAll('[onclick^="openDetailModal"]');for(var i=0;i<rows.length;i++){var row=rows[i];var id=idFromRow(row);var shot=id?shotById(id):null;if(!shot)continue;if(hasMine&&!isMine(shot)){if(row.parentNode)row.parentNode.removeChild(row);continue;}shown+=1;var circle=row.querySelector('.w-8');if(circle)circle.textContent=isMine(shot)?shot.myNumber:shown;}if(!hasMine)return;var heading=player.querySelector('h3');if(heading)heading.textContent=shown===1?'Your Shot \u2014 Ready to Preview':'Your Shots \u2014 Ready to Preview';var spans=player.querySelectorAll('span');for(var j=0;j<spans.length;j++){if(/Shots? Total/.test(spans[j].textContent)){spans[j].textContent=shown+(shown===1?' Shot Total':' Shots Total');break;}}};}var originalCopyAll=window.copyAllPrompts;if(typeof originalCopyAll==='function'){window.copyAllPrompts=function(){var list=mine();if(!list.length)return originalCopyAll.apply(this,arguments);var text=list.map(function(shot){return shot.prompt;}).join('\n\n');navigator.clipboard.writeText(text).then(function(){showToast('Your prompts copied to clipboard');});};}var rangeField=document.getElementById('sceneTimeRange');if(rangeField)rangeField.setAttribute('placeholder','00:00 - 00:05');var rangeLabel=Array.prototype.filter.call(document.querySelectorAll('label'),function(item){return item.textContent.indexOf('Time Range')===0;})[0];if(rangeLabel)rangeLabel.textContent='Time Range (e.g., 00:00 - 00:05)';var gridNode=grid();if(gridNode&&window.MutationObserver){new MutationObserver(function(){syncLabels();}).observe(gridNode,{childList:true});}})();</script></body>
 </html>
